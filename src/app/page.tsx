@@ -2,14 +2,14 @@
 
 import { useMemo, useState } from "react";
 import { CartaoProduto } from "@/componentes/CartaoProduto";
+import { ordenarProdutos } from "@/lib/ordenacao";
+import type { CriterioOrdenacao } from "@/lib/ordenacao";
 import { CATEGORIAS, PRODUTOS } from "@/lib/produtos";
-
-type Ordenacao = "relevancia" | "menor-preco" | "maior-preco" | "avaliacao";
 
 export default function PaginaInicial() {
   const [busca, setBusca] = useState("");
   const [categoria, setCategoria] = useState("");
-  const [ordenacao, setOrdenacao] = useState<Ordenacao>("relevancia");
+  const [ordenacao, setOrdenacao] = useState<CriterioOrdenacao>("relevancia");
 
   const produtos = useMemo(() => {
     let lista = PRODUTOS.filter((p) => !categoria || p.categoria === categoria);
@@ -22,16 +22,7 @@ export default function PaginaInicial() {
           p.descricao.toLowerCase().includes(termo),
       );
     }
-    switch (ordenacao) {
-      case "menor-preco":
-        return [...lista].sort((a, b) => a.precoCentavos - b.precoCentavos);
-      case "maior-preco":
-        return [...lista].sort((a, b) => b.precoCentavos - a.precoCentavos);
-      case "avaliacao":
-        return [...lista].sort((a, b) => b.avaliacao - a.avaliacao);
-      default:
-        return lista;
-    }
+    return ordenarProdutos(lista, ordenacao);
   }, [busca, categoria, ordenacao]);
 
   return (
@@ -57,10 +48,11 @@ export default function PaginaInicial() {
         </label>
         <label>
           Ordenar
-          <select value={ordenacao} onChange={(e) => setOrdenacao(e.target.value as Ordenacao)}>
+          <select value={ordenacao} onChange={(e) => setOrdenacao(e.target.value as CriterioOrdenacao)}>
             <option value="relevancia">Relevância</option>
             <option value="menor-preco">Menor preço</option>
             <option value="maior-preco">Maior preço</option>
+            <option value="nome-az">Nome A–Z</option>
             <option value="avaliacao">Melhor avaliação</option>
           </select>
         </label>

@@ -4,10 +4,11 @@ import Link from "next/link";
 import { useState } from "react";
 import type { FormEvent } from "react";
 import { useLoja } from "@/lib/LojaContext";
+import { criarPedido } from "@/lib/pedidos";
 import { formatarReais } from "@/lib/produtos";
 
 export default function PaginaCheckout() {
-  const { itens, resumo, limparCarrinho } = useLoja();
+  const { itens, resumo, cupom, limparCarrinho, salvarPedido } = useLoja();
   const [pedido, setPedido] = useState<string | null>(null);
   const [totalConfirmado, setTotalConfirmado] = useState(0);
 
@@ -19,6 +20,7 @@ export default function PaginaCheckout() {
           <p>Número do pedido: <strong>#{pedido}</strong></p>
           <p>Total: <strong>{formatarReais(totalConfirmado)}</strong></p>
           <p>Você receberá o rastreio por e-mail. (Loja de demonstração — nenhum pagamento real foi feito.)</p>
+          <p><Link href="/pedidos">Ver meus pedidos →</Link></p>
           <Link href="/" className="botao botao-primario">Continuar comprando</Link>
         </div>
       </>
@@ -37,6 +39,16 @@ export default function PaginaCheckout() {
   function confirmar(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const numero = `M1000-${Math.floor(100000 + Math.random() * 900000)}`;
+    // Fotografa e persiste o pedido (id/data/itens/total/cupom/frete) ANTES de limpar o carrinho.
+    salvarPedido(
+      criarPedido({
+        id: numero,
+        data: new Date().toISOString(),
+        itens,
+        resumo,
+        cupom: resumo.cupomValido ? cupom : null,
+      }),
+    );
     setTotalConfirmado(resumo.total);
     setPedido(numero);
     limparCarrinho();

@@ -10,11 +10,14 @@ import {
   resumirCarrinho,
 } from "./carrinho";
 import type { ItemCarrinho } from "./carrinho";
+import { CHAVE_PEDIDOS, lerPedidos, registrarPedido } from "./pedidos";
+import type { Pedido } from "./pedidos";
 
 interface LojaContexto {
   itens: ItemCarrinho[];
   favoritos: string[];
   cupom: string | null;
+  pedidos: Pedido[];
   totalItens: number;
   resumo: ReturnType<typeof resumirCarrinho>;
   adicionar: (id: string) => void;
@@ -23,6 +26,8 @@ interface LojaContexto {
   alternarFavorito: (id: string) => void;
   aplicarCupom: (codigo: string) => void;
   limparCarrinho: () => void;
+  salvarPedido: (pedido: Pedido) => void;
+  limparPedidos: () => void;
 }
 
 const Contexto = createContext<LojaContexto | null>(null);
@@ -40,12 +45,19 @@ export function LojaProvider({ children }: { children: ReactNode }) {
   const [itens, setItens] = useState<ItemCarrinho[]>([]);
   const [favoritos, setFavoritos] = useState<string[]>([]);
   const [cupom, setCupom] = useState<string | null>(null);
+  const [pedidos, setPedidos] = useState<Pedido[]>([]);
   const [carregado, setCarregado] = useState(false);
 
   useEffect(() => {
     setItens(lerChave<ItemCarrinho[]>("loja-m1000-itens", []));
     setFavoritos(lerChave<string[]>("loja-m1000-favoritos", []));
     setCupom(lerChave<string | null>("loja-m1000-cupom", null));
+    try {
+      // Leitura segura: JSON inválido ou formato inesperado viram lista vazia.
+      setPedidos(lerPedidos(window.localStorage.getItem(CHAVE_PEDIDOS)));
+    } catch {
+      setPedidos([]);
+    }
     setCarregado(true);
   }, []);
 
@@ -54,7 +66,8 @@ export function LojaProvider({ children }: { children: ReactNode }) {
     window.localStorage.setItem("loja-m1000-itens", JSON.stringify(itens));
     window.localStorage.setItem("loja-m1000-favoritos", JSON.stringify(favoritos));
     window.localStorage.setItem("loja-m1000-cupom", JSON.stringify(cupom));
-  }, [itens, favoritos, cupom, carregado]);
+    window.localStorage.setItem(CHAVE_PEDIDOS, JSON.stringify(pedidos));
+  }, [itens, favoritos, cupom, pedidos, carregado]);
 
   const adicionar = useCallback((id: string) => setItens((i) => adicionarItem(i, id)), []);
   const remover = useCallback((id: string) => setItens((i) => removerItem(i, id)), []);
@@ -70,12 +83,35 @@ export function LojaProvider({ children }: { children: ReactNode }) {
     setItens([]);
     setCupom(null);
   }, []);
+  // Persiste já de forma síncrona (além do efeito acima), para o checkout
+  // salvar o pedido antes de limpar o carrinho.
+  const salvarPedido = useCallback(
+    (pedido: Pedido) => {
+      const nova = registrarPedido(pedidos, pedido);
+      setPedidos(nova);
+      try {
+        window.localStorage.setItem(CHAVE_PEDIDOS, JSON.stringify(nova));
+      } catch {
+        // Histórico é best-effort: sem storage disponível, segue só em memória.
+      }
+    },
+    [pedidos],
+  );
+  const limparPedidos = useCallback(() => {
+    setPedidos([]);
+    try {
+      window.localStorage.removeItem(CHAVE_PEDIDOS);
+    } catch {
+      // Mesmo caso best-effort acima.
+    }
+  }, []);
 
   const valor = useMemo<LojaContexto>(
     () => ({
       itens,
       favoritos,
       cupom,
+      pedidos,
       totalItens: quantidadeItens(itens),
       resumo: resumirCarrinho(itens, cupom),
       adicionar,
@@ -84,8 +120,10 @@ export function LojaProvider({ children }: { children: ReactNode }) {
       alternarFavorito,
       aplicarCupom,
       limparCarrinho,
+      salvarPedido,
+      limparPedidos,
     }),
-    [itens, favoritos, cupom, adicionar, remover, definirQtd, alternarFavorito, aplicarCupom, limparCarrinho],
+    [itens, favoritos, cupom, pedidos, adicionar, remover, definirQtd, alternarFavorito, aplicarCupom, limparCarrinho, salvarPedido, limparPedidos],
   );
 
   return <Contexto.Provider value={valor}>{children}</Contexto.Provider>;
