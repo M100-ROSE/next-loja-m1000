@@ -1,4 +1,13 @@
 :root {
+  color-scheme: dark;
+  --fundo: #0c0c0c;
+  --cartao: #151515;
+  --borda: #262626;
+  --texto: #f4f2ec;
+  --suave: #9d9b95;
+  --verde: #ffc61a;
+  --roxo: #ffc61a;
+  --teal: #ffc61a;
   --bg: #0c0c0c;
   --text: #f4f2ec;
   --accent: #ffc61a;
@@ -10,7 +19,7 @@
 * { box-sizing: border-box; }
 body {
   margin: 0;
-  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family: var(--corpo);
   background: var(--fundo);
   color: var(--texto);
 }
