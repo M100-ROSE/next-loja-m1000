@@ -11,7 +11,7 @@ export function AdicionarCarrinho({ id, estoque }: { id: string; estoque: number
   function confirmar() {
     const atual = itens.find((i) => i.id === id)?.quantidade ?? 0;
     definirQtd(id, Math.min(estoque, atual + quantidade));
-    setMensagem("Adicionado ao carrinho! 🛒");
+    setMensagem("Adicionado ao carrinho!");
   }
 
   return (
@@ -30,7 +30,7 @@ export function AdicionarCarrinho({ id, estoque }: { id: string; estoque: number
         <button type="button" onClick={() => setQuantidade((q) => Math.min(estoque, q + 1))} aria-label="Aumentar">+</button>
       </div>
       <button type="button" className="botao botao-primario botao-grande" onClick={confirmar}>
-        🛒 Adicionar ao carrinho
+        Adicionar ao carrinho
       </button>
       {mensagem && <p role="status" className="sucesso">{mensagem}</p>}
       <button type="button" className="botao botao-neutro" onClick={() => adicionar(id)} style={{ marginLeft: 8 }}>

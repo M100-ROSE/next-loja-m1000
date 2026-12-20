@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AdicionarCarrinho } from "@/componentes/AdicionarCarrinho";
-import { PRODUTOS, formatarReais, produtoPorId } from "@/lib/produtos";
+import { PRODUTOS, formatarReais, iniciais, produtoPorId } from "@/lib/produtos";
 
 export function generateStaticParams() {
   return PRODUTOS.map((p) => ({ id: p.id }));
@@ -26,7 +26,7 @@ export default async function PaginaProduto({ params }: { params: Promise<{ id: 
       <Link href="/" className="voltar">← Voltar à vitrine</Link>
       <div className="produto-detalhe">
         <div className="produto-foto" style={{ background: produto.cor }} aria-hidden>
-          <span>{produto.emoji}</span>
+          <span>{iniciais(produto.nome)}</span>
         </div>
         <div>
           <p className="cartao-categoria">{produto.categoria}</p>
@@ -48,7 +48,7 @@ export default async function PaginaProduto({ params }: { params: Promise<{ id: 
           <ul className="relacionados">
             {relacionados.map((p) => (
               <li key={p.id}>
-                <Link href={`/produto/${p.id}`}>{p.emoji} {p.nome} — {formatarReais(p.precoCentavos)}</Link>
+                <Link href={`/produto/${p.id}`}>{p.nome} — {formatarReais(p.precoCentavos)}</Link>
               </li>
             ))}
           </ul>

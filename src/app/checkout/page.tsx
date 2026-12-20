@@ -15,7 +15,7 @@ export default function PaginaCheckout() {
   if (pedido) {
     return (
       <>
-        <h1>✅ Pedido confirmado!</h1>
+        <h1>Pedido confirmado!</h1>
         <div className="cartao-sucesso">
           <p>Número do pedido: <strong>#{pedido}</strong></p>
           <p>Total: <strong>{formatarReais(totalConfirmado)}</strong></p>
@@ -30,7 +30,7 @@ export default function PaginaCheckout() {
   if (itens.length === 0) {
     return (
       <>
-        <h1>💳 Checkout</h1>
+        <h1>Checkout</h1>
         <p className="vazio">Seu carrinho está vazio. <Link href="/">Montar meu carrinho →</Link></p>
       </>
     );
@@ -56,7 +56,7 @@ export default function PaginaCheckout() {
 
   return (
     <>
-      <h1>💳 Finalizar compra</h1>
+      <h1>Finalizar compra</h1>
       <div className="carrinho-layout">
         <form className="checkout-form" onSubmit={confirmar}>
           <label>Nome completo<input required name="nome" autoComplete="name" placeholder="Seu nome" /></label>

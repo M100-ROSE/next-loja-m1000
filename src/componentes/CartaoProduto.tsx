@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useLoja } from "@/lib/LojaContext";
-import { formatarReais } from "@/lib/produtos";
+import { formatarReais, iniciais } from "@/lib/produtos";
 import type { Produto } from "@/lib/produtos";
 
 export function CartaoProduto({ produto }: { produto: Produto }) {
@@ -15,7 +15,7 @@ export function CartaoProduto({ produto }: { produto: Produto }) {
   return (
     <article className="cartao-produto">
       <Link href={`/produto/${produto.id}`} className="cartao-foto" style={{ background: produto.cor }} aria-label={`Ver ${produto.nome}`}>
-        <span className="cartao-emoji" aria-hidden>{produto.emoji}</span>
+        <span className="cartao-emoji" aria-hidden>{iniciais(produto.nome)}</span>
         {desconto > 0 && <span className="selo-desconto">-{desconto}%</span>}
       </Link>
       <div className="cartao-corpo">
@@ -33,7 +33,7 @@ export function CartaoProduto({ produto }: { produto: Produto }) {
         </p>
         <div className="cartao-acoes">
           <button type="button" className="botao botao-primario" onClick={() => adicionar(produto.id)}>
-            🛒 Adicionar
+            Adicionar
           </button>
           <button
             type="button"
@@ -42,7 +42,7 @@ export function CartaoProduto({ produto }: { produto: Produto }) {
             aria-pressed={favorito}
             aria-label={favorito ? "Remover dos favoritos" : "Favoritar"}
           >
-            {favorito ? "❤️" : "🤍"}
+            {favorito ? "♥" : "♡"}
           </button>
         </div>
       </div>

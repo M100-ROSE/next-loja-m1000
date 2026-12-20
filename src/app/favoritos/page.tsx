@@ -11,7 +11,7 @@ export default function PaginaFavoritos() {
 
   return (
     <>
-      <h1>❤️ Meus favoritos</h1>
+      <h1>Meus favoritos</h1>
       {produtos.length === 0 ? (
         <p className="vazio">Nenhum favorito ainda. Toque no coração de um produto na <Link href="/">vitrine</Link>.</p>
       ) : (

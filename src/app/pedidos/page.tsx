@@ -21,7 +21,7 @@ export default function PaginaPedidos() {
   return (
     <>
       <div className="pedidos-topo">
-        <h1>🧾 Meus pedidos</h1>
+        <h1>Meus pedidos</h1>
         {recentes.length > 0 &&
           (confirmando ? (
             <p className="pedidos-confirmacao" role="alert">

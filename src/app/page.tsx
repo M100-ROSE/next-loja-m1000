@@ -28,7 +28,7 @@ export default function PaginaInicial() {
   return (
     <>
       <section className="hero">
-        <h1>🛍️ Loja M-1000</h1>
+        <h1>Loja M-1000</h1>
         <p>Periféricos, componentes e setup gamer com preços em reais, frete grátis acima de R$ 199 e cupom <strong>M1000</strong> de 10%.</p>
       </section>
 

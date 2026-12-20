@@ -1,4 +1,4 @@
-# 🛍️ Loja M-1000 — Next.js
+# Loja M-1000 — Next.js
 
 Loja virtual completa em **Next.js (App Router)** com **exportação estática** (`output: 'export'`) pronta para o GitHub Pages.
 
