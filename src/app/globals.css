@@ -1,13 +1,11 @@
 :root {
-  color-scheme: dark;
-  --fundo: #0b0f14;
-  --cartao: #151b24;
-  --borda: #26303d;
-  --texto: #e6edf3;
-  --suave: #8b98a9;
-  --verde: #2ea043;
-  --roxo: #8957e5;
-  --teal: #39c5cf;
+  --bg: #0c0c0c;
+  --text: #f4f2ec;
+  --accent: #ffc61a;
+  --border: #262626;
+  --titulo: "Syne", "Arial Black", sans-serif;
+  --corpo: "Space Grotesk", Arial, sans-serif;
+  --margem: clamp(1.25rem, 6vw, 7rem);
 }
 * { box-sizing: border-box; }
 body {
